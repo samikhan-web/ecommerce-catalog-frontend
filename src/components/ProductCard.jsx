@@ -1,12 +1,22 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import placeholder from "../assets/placeholder.png";
 
 const ProductCard = ({ product }) => {
-  
-  const [imgSrc, setImgSrc] = useState(product.image || placeholder);
+  const [imgSrc, setImgSrc] = useState(placeholder);
+
+  useEffect(() => {
+    if (
+      product.image &&
+      !product.image.includes("via.placeholder.com")
+    ) {
+      setImgSrc(product.image);
+    } else {
+      setImgSrc(placeholder);
+    }
+  }, [product.image]);
 
   const handleImageError = () => {
-    setImgSrc(placeholder); 
+    setImgSrc(placeholder);
   };
 
   return (
@@ -17,7 +27,7 @@ const ProductCard = ({ product }) => {
           className="card-img-top"
           alt={product.name}
           style={{ objectFit: "cover", height: "200px" }}
-          onError={handleImageError} 
+          onError={handleImageError}
         />
         <div className="card-body d-flex flex-column">
           <h5 className="card-title">{product.name}</h5>
@@ -32,7 +42,9 @@ const ProductCard = ({ product }) => {
           >
             {product.stock > 0 ? "In Stock" : "Out of Stock"}
           </p>
-          <button className="btn btn-primary mt-auto">Add to Cart</button>
+          <button className="btn btn-primary mt-auto">
+            Add to Cart
+          </button>
         </div>
       </div>
     </div>
